@@ -1,0 +1,288 @@
+{
+  "name": "zovo-php-ini-fpm-auditor",
+  "displayName": "PHP INI & FPM Auditor",
+  "description": "Inspect php.ini, php-fpm.conf, www.conf and .user.ini offline in VS Code: production security, session cookies, OPcache and FPM pool hygiene.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-php-ini-fpm-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-php-ini-fpm-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-php-ini-fpm-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "php",
+    "php.ini",
+    "php-fpm",
+    "opcache",
+    "security",
+    "audit",
+    "config",
+    "hardening",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-phpinifpm.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-phpinifpm.viewer",
+        "displayName": "PHP INI & FPM Auditor",
+        "selector": [
+          { "filenamePattern": "php.ini" },
+          { "filenamePattern": "php-cli.ini" },
+          { "filenamePattern": "php-fpm.conf" },
+          { "filenamePattern": "www.conf" },
+          { "filenamePattern": ".user.ini" },
+          { "filenamePattern": "opcache.ini" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPhpIniFpm.openWith",
+        "title": "Open in PHP INI & FPM Auditor",
+        "category": "PHP INI & FPM Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoPhpIniFpm.openSample",
+        "title": "Open the Sample PHP INI Config",
+        "category": "PHP INI & FPM Auditor"
+      },
+      {
+        "command": "zovoPhpIniFpm.openWalkthrough",
+        "title": "Get Started",
+        "category": "PHP INI & FPM Auditor"
+      },
+      {
+        "command": "zovoPhpIniFpm.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "PHP INI & FPM Auditor"
+      },
+      {
+        "command": "zovoPhpIniFpm.supportDeveloper",
+        "title": "Support the developer",
+        "category": "PHP INI & FPM Auditor"
+      },
+      {
+        "command": "zovoPhpIniFpm.auditPhpIniFpm",
+        "title": "Audit PHP INI & FPM config (Pro, 1 free try)",
+        "category": "PHP INI & FPM Auditor"
+      },
+      {
+        "command": "zovoPhpIniFpm.diffPhpIniFpm",
+        "title": "Compare two PHP INI configs (Pro, 1 free try)",
+        "category": "PHP INI & FPM Auditor"
+      },
+      {
+        "command": "zovoPhpIniFpm.exportPhpIniInventory",
+        "title": "Export PHP INI config report (Pro, 1 free try)",
+        "category": "PHP INI & FPM Auditor"
+      },
+      {
+        "command": "zovoPhpIniFpm.zovoPro.auditPhpIniFpm",
+        "title": "Zovo Pro: Audit PHP INI & FPM config"
+      },
+      {
+        "command": "zovoPhpIniFpm.zovoPro.diffPhpIniFpm",
+        "title": "Zovo Pro: Compare two PHP INI configs"
+      },
+      {
+        "command": "zovoPhpIniFpm.zovoPro.exportPhpIniInventory",
+        "title": "Zovo Pro: Export PHP INI config report"
+      },
+      {
+        "command": "zovoPhpIniFpm.zovoTitle.auditPhpIniFpm",
+        "title": "Zovo Pro: Audit PHP INI & FPM config"
+      },
+      {
+        "command": "zovoPhpIniFpm.zovoTitle.diffPhpIniFpm",
+        "title": "Zovo Pro: Compare two PHP INI configs"
+      },
+      {
+        "command": "zovoPhpIniFpm.zovoTitle.exportPhpIniInventory",
+        "title": "Zovo Pro: Export PHP INI config report"
+      },
+      {
+        "command": "zovoPhpIniFpm.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPhpIniFpm.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPhpIniFpm.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPhpIniFpm.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPhpIniFpm.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPhpIniFpm.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPhpIniFpm.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPhpIniFpm.zovoTitle.auditPhpIniFpm",
+          "when": "activeCustomEditorId == 'zovo-phpinifpm.viewer' && config.zovoPhpIniFpm.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPhpIniFpm.zovoTitle.diffPhpIniFpm",
+          "when": "activeCustomEditorId == 'zovo-phpinifpm.viewer' && config.zovoPhpIniFpm.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPhpIniFpm.zovoTitle.exportPhpIniInventory",
+          "when": "activeCustomEditorId == 'zovo-phpinifpm.viewer' && config.zovoPhpIniFpm.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPhpIniFpm.openWith",
+          "when": "resourceFilename =~ /^(php(-cli)?\\.ini|php-fpm\\.conf|www\\.conf|\\.user\\.ini|opcache\\.ini)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPhpIniFpm.zovoPro.auditPhpIniFpm",
+          "when": "resourceFilename =~ /^(php(-cli)?\\.ini|php-fpm\\.conf|www\\.conf|\\.user\\.ini|opcache\\.ini)$/i && !explorerResourceIsFolder && config.zovoPhpIniFpm.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPhpIniFpm.zovoPro.diffPhpIniFpm",
+          "when": "resourceFilename =~ /^(php(-cli)?\\.ini|php-fpm\\.conf|www\\.conf|\\.user\\.ini|opcache\\.ini)$/i && !explorerResourceIsFolder && config.zovoPhpIniFpm.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPhpIniFpm.zovoPro.exportPhpIniInventory",
+          "when": "resourceFilename =~ /^(php(-cli)?\\.ini|php-fpm\\.conf|www\\.conf|\\.user\\.ini|opcache\\.ini)$/i && !explorerResourceIsFolder && config.zovoPhpIniFpm.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoPhpIniFpm.auditPhpIniFpm", "when": "config.zovoPhpIniFpm.showProTools" },
+        { "command": "zovoPhpIniFpm.diffPhpIniFpm", "when": "config.zovoPhpIniFpm.showProTools" },
+        { "command": "zovoPhpIniFpm.exportPhpIniInventory", "when": "config.zovoPhpIniFpm.showProTools" },
+        { "command": "zovoPhpIniFpm.zovoPro.auditPhpIniFpm", "when": "false" },
+        { "command": "zovoPhpIniFpm.zovoPro.diffPhpIniFpm", "when": "false" },
+        { "command": "zovoPhpIniFpm.zovoPro.exportPhpIniInventory", "when": "false" },
+        { "command": "zovoPhpIniFpm.zovoTitle.auditPhpIniFpm", "when": "false" },
+        { "command": "zovoPhpIniFpm.zovoTitle.diffPhpIniFpm", "when": "false" },
+        { "command": "zovoPhpIniFpm.zovoTitle.exportPhpIniInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "PHP INI & FPM Auditor",
+      "properties": {
+        "zovoPhpIniFpm.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "PHP INI and FPM config files up to this size open in PHP INI & FPM Auditor."
+        },
+        "zovoPhpIniFpm.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed sections, directives, FPM pool settings and findings shown on one page."
+        },
+        "zovoPhpIniFpm.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPhpIniFpm.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 PHP config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPhpIniFpm.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.phpinifpm.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPhpIniFpm.start",
+        "title": "Get started with PHP INI & FPM Auditor",
+        "description": "Inspect php.ini, php-fpm.conf, www.conf and .user.ini offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a PHP INI or FPM config",
+            "description": "Click any php.ini, php-fpm.conf, www.conf or .user.ini file in the Explorer, or run Open in PHP INI & FPM Auditor.\n[Open the sample PHP INI config](command:zovoPhpIniFpm.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A php.ini file open in the viewer showing INI sections, directives, session security checks and hardening findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPhpIniFpm.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
